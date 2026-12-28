@@ -60,7 +60,15 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+                Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA') ?: (
+                    str_contains((string) env('DB_HOST', ''), 'tidbcloud.com')
+                        ? (is_file('/etc/pki/tls/certs/ca-bundle.crt')
+                            ? '/etc/pki/tls/certs/ca-bundle.crt'
+                            : (is_file('/etc/ssl/certs/ca-certificates.crt')
+                                ? '/etc/ssl/certs/ca-certificates.crt'
+                                : base_path('config/certs/isrgrootx1.pem')))
+                        : null
+                ),
             ]) : [],
         ],
 
@@ -80,7 +88,15 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+                Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA') ?: (
+                    str_contains((string) env('DB_HOST', ''), 'tidbcloud.com')
+                        ? (is_file('/etc/pki/tls/certs/ca-bundle.crt')
+                            ? '/etc/pki/tls/certs/ca-bundle.crt'
+                            : (is_file('/etc/ssl/certs/ca-certificates.crt')
+                                ? '/etc/ssl/certs/ca-certificates.crt'
+                                : base_path('config/certs/isrgrootx1.pem')))
+                        : null
+                ),
             ]) : [],
         ],
 
